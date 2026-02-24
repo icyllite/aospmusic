@@ -14,8 +14,7 @@
      limitations under the License.
 -->
 
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-        package="com.android.music">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <original-package android:name="com.android.music" />
     <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="9"/>
@@ -47,7 +46,8 @@
                 <category android:name="android.intent.category.APP_MUSIC" />
             </intent-filter>
         </activity>
-        <receiver android:name="com.android.music.MediaButtonIntentReceiver">
+        <receiver android:name="com.android.music.MediaButtonIntentReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
                 <action android:name="android.media.AUDIO_BECOMING_NOISY" />
@@ -267,7 +267,8 @@
         <service android:name="com.android.music.MediaPlaybackService"
             android:exported="false" />
 
-        <receiver android:name="com.android.music.MediaAppWidgetProvider">
+        <receiver android:name="com.android.music.MediaAppWidgetProvider"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
